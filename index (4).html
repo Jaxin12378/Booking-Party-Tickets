@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booking</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #f9e4c8, #fff3e0);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .hero__head {
+      font-size: 2.5rem;
+      color: #2c2c2c;
+      margin-bottom: 15px;
+    }
+
+    .hero__description {
+      font-size: 1.2rem;
+      color: #2e7d32;
+    }
+
+    .feature__container {
+      max-width: 600px;
+      width: 90%;
+      margin: 0 auto 50px auto;
+      padding: 30px;
+      background: green;
+      border-radius: 20px;
+      text-align: center;
+      color: white;
+      box-shadow: 0px 8px 15px rgba(0,0,0,0.2);
+    }
+
+    .items__head {
+      font-size: 1.5rem;
+      margin-bottom: 40px;
+    }
+
+    .btns {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .items__btna, .items__btnb, .items__btnc {
+      cursor: pointer;
+      padding: 15px 30px;
+      border: none;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      text-decoration: none;
+    }
+
+    .items__btna {
+      background: gold;
+      color: #2c2c2c;
+    }
+
+    .items__btnb {
+      background: silver;
+      color: #2c2c2c;
+    }
+
+    .items__btnc{
+      background-color: #6a1b9a;
+      color: white;
+    }
+
+    .items__btna:hover,
+    .items__btnb:hover,
+    .items__btnc:hover {
+      transform: scale(1.15);
+      box-shadow: 0px 6px 15px rgba(0,0,0,0.3);
+    }
+
+    @media (max-width: 768px) {
+      .hero__head {
+        font-size: 2rem;
+      }
+      .hero__description {
+        font-size: 1rem;
+      }
+      .items__head {
+        font-size: 1.2rem;
+      }
+      .items__btna, .items__btnb, .items__btnc {
+        width: 100%;
+        max-width: 250px;
+      }
+    }
+
+    @media (min-width: 1200px) and (max-width: 2000px) {
+      .hero__head {
+        font-size: 3rem;
+      }
+      .hero__description {
+        font-size: 1.4rem;
+      }
+      .feature__container {
+        padding: 50px;
+      }
+      .items__head {
+        font-size: 1.8rem;
+      }
+      .items__btna, .items__btnb, .items__btnc {
+        font-size: 1.3rem;
+        padding: 20px 40px;
+      }
+    }
+
+    @media (min-width: 2001px) and (max-width: 7680px) {
+      .hero__head {
+        font-size: 5rem;
+      }
+      .hero__description {
+        font-size: 2rem;
+      }
+      .feature__container {
+        max-width: 1200px;
+        padding: 80px;
+      }
+      .items__head {
+        font-size: 3rem;
+      }
+      .items__btna, .items__btnb ,.items__btnc {
+        font-size: 2rem;
+        padding: 30px 70px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="items">
+      <h1 class="hero__head">Our High School Celebration✨</h1>
+      <p class="hero__description">
+        This special event is about talent, creativity, and inspiration
+      </p>
+    </div>
+  </header>
+
+  <section class="feature">
+    <div class="feature__container">
+      <h3 class="items__head">Choose the type of your ticket.</h3>
+      <div class="btns">
+        <a class="items__btna" href="index (6).html">VIP</a>
+        <a class="items__btnb" href="index (5).html">Economy</a>
+        <a class="items__btnc" href="index (7).html">Premiem</a>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

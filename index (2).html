@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&family=Poppins:wght@300;400;500;600;700&family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <title>Already Have an Account</title>
+  <style>
+    body {
+      overflow-x: hidden;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0F2027, #2C5364);
+      font-family: 'Poppins', sans-serif;
+      flex-direction: column;
+      padding: 20px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    header h1 {
+      font-size: clamp(28px, 5vw, 50px);
+      font-weight: 700;
+      color: burlywood;
+      margin: 0;
+    }
+
+    header p {
+      font-size: clamp(14px, 2vw, 20px);
+      color: #eee;
+      margin-top: 10px;
+    }
+
+    form {
+      background-color: lightblue;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border-radius: 10px;
+      padding: 20px;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+
+    form input {
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      outline: none;
+      font-size: 16px;
+    }
+
+    button {
+      cursor: pointer;
+      background-image: linear-gradient(to right, gold, yellow);
+      height: 45px;
+      border: none;
+      border-radius: 8px;
+      font-size: 18px;
+      font-weight: bold;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    .extra-links {
+      text-align: center;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+
+    .extra-links a {
+      color: #0F2027;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .extra-links a:hover {
+      text-decoration: underline;
+    }
+
+    .message {
+      margin-top: 10px;
+      text-align: center;
+      font-weight: bold;
+      color: red;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <h1>Welcome Back</h1>
+    <p>Already have an account? Sign in below, <span style="color: red;">don't click more than one time</span> and wait for a moment</p>
+  </header>
+
+  <form id="loginForm">
+  <input type="hidden" name="Action" value="SignIn">
+
+  <input name="Email" type="email" placeholder="Email Address" required>
+  <input name="Password" type="password" placeholder="Password" required minlength="4" maxlength="16">
+
+  <button type="submit">Sign In</button>
+
+  <div class="extra-links">
+    <p>Don’t have an account? <a href="index.html">Sign Up</a></p>
+  </div>
+
+  <div class="message" id="messageBox"></div>
+</form>
+
+<script>
+  const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzrA1SakjPtKXjCrcG5Uqkiovj-7vhVuCPZ-TeLWh-ZPHAtWnmVMOVRX6K_YyD7stTQ/exec";
+
+  const form = document.getElementById("loginForm");
+  const messageBox = document.getElementById("messageBox");
+
+  form.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const formData = new FormData(form);
+
+    fetch(WEB_APP_URL, {
+      method: "POST",
+      body: formData
+    })
+    .then(res => res.text())
+    .then(response => {
+  if (response === "login_success") {
+    window.location.href = "index (3).html";
+  } else if (response === "login_failed") {
+    messageBox.textContent = "❌ البريد الإلكتروني أو كلمة المرور غير صحيحة";
+    messageBox.style.color = "red";
+  } else if (response === "email_exists") {
+    messageBox.textContent = "⚠️ البريد الإلكتروني مسجل من قبل!";
+    messageBox.style.color = "orange";
+  } else if (response === "signup_success") {
+    messageBox.textContent = "✅ تم التسجيل بنجاح! سجل الدخول الآن.";
+    messageBox.style.color = "green";
+  } else {
+    messageBox.textContent = "⚠️ حدث خطأ غير متوقع";
+    messageBox.style.color = "orange";
+  }
+})
+
+    .catch(err => {
+      messageBox.textContent = "⚠️ خطأ في الاتصال بالخادم";
+      messageBox.style.color = "red";
+    });
+  });
+</script>
+
+
+</body>
+</html>
+
+
+

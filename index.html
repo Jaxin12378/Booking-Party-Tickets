@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <title>Create an Account</title>
+  <style>
+ body { overflow-x: hidden; margin: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; background: linear-gradient(135deg, #2C5364, #0F2027); font-family: 'Poppins', sans-serif; flex-direction: column; padding: 20px; } 
+ header { text-align: center; margin-bottom: 20px; } 
+ header h1 { font-size: clamp(28px, 5vw, 50px); font-weight: 700; color: gold; margin: 0; } 
+ header p { font-size: clamp(14px, 2vw, 20px); color: #eee; margin-top: 10px; }
+    form {
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border-radius: 10px;
+      padding: 20px;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+    form input, form select {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+    button {
+      cursor: pointer;
+      background-image: linear-gradient(to right, gold, orange);
+      height: 45px;
+      border: none;
+      border-radius: 8px;
+      font-size: 18px;
+      font-weight: bold;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+    .message {
+      margin-top: 10px;
+      text-align: center;
+      font-weight: bold;
+      color: red;
+    }
+
+    .extra-links {
+      text-align: center;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+
+    .extra-links a {
+      color: #0F2027;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .extra-links a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+    <header class="hero"> <h1>Create Account</h1> <p>Fill your details below ,<span style="color: red;">don't click more than one time</span> and wait for a moment</p> </header>
+
+  <form id="signupForm">
+    <input type="hidden" name="Action" value="SignUp">
+
+    <input name="FirstName" type="text" placeholder="First Name" required>
+    <input name="LastName" type="text" placeholder="Last Name" required>
+    <input name="Email" type="email" placeholder="Email Address" required>
+    <input name="Password" type="password" placeholder="Password" required minlength="4" maxlength="16">
+
+    <select name="Gender" required>
+      <option value="">Select Gender</option>
+      <option value="Male">ذكر</option>
+      <option value="Female">أنثى</option>
+    </select>
+
+    <button type="submit">Sign Up</button>
+    <div class="message" id="messageBox"></div>
+
+    <div class="extra-links">
+    <p>Already have an account? <a href="index (2).html">Sign Up</a></p>
+  </div>
+  </form>
+
+  <script>
+  const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxlT6-xY_5lfmmJ8AasX4-rqr0OAmQbBkB0-kINki1kKjpGxsd4GTtMGlXXLeHDtaZkwg/exec";
+
+  document.getElementById("signupForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    var formData = new FormData(this);
+
+    fetch(WEB_APP_URL, { method: "POST", body: formData })
+      .then(res => res.text())
+      .then(data => {
+        console.log("Response:", data);
+        const msgBox = document.getElementById("messageBox");
+
+        if (data === "signup_success") {
+          msgBox.style.color = "green";
+          msgBox.innerText = "✅ Account created successfully!";
+          setTimeout(() => {
+            window.location.href = "index (3).html";
+          }, 1000);
+        } else if (data === "email_exists") {
+          msgBox.style.color = "red";
+          msgBox.innerText = "❌ This email is already registered.";
+        } else {
+          msgBox.style.color = "orange";
+          msgBox.innerText = "⚠️ Unexpected: " + data;
+        }
+      })
+      .catch(err => console.error("Error:", err));
+  });
+  </script>
+
+</body>
+</html>
+
